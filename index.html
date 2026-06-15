@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOVARRA ONE - External Advisory Portal</title>
+  <style>
+    :root {
+      --ink: #eef7fb;
+      --muted: #9bb5c3;
+      --line: rgba(190, 229, 245, .18);
+      --gold: #f3c86a;
+      --cyan: #78d5ff;
+      --green: #7be3b1;
+      --navy: #071522;
+      --panel: rgba(11, 29, 45, .82);
+      --panel-2: rgba(11, 33, 51, .94);
+      --danger: #ffcc8a;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(120, 213, 255, .16), transparent 28rem),
+        radial-gradient(circle at 86% 14%, rgba(243, 200, 106, .12), transparent 24rem),
+        linear-gradient(180deg, #05101b 0%, #071522 42%, #0b1822 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      letter-spacing: 0;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.75), transparent 70%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--line);
+      background: rgba(5, 15, 25, .78);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand img { width: 185px; height: auto; display: block; }
+    .classification {
+      border: 1px solid rgba(243, 200, 106, .38);
+      color: var(--gold);
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      white-space: nowrap;
+      background: rgba(243, 200, 106, .08);
+    }
+
+    .nav { display: flex; gap: 8px; align-items: center; }
+    .nav a {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+      padding: 8px 10px;
+      border-radius: 4px;
+    }
+    .nav a:hover { color: var(--ink); background: rgba(255,255,255,.06); }
+
+    .hero {
+      min-height: calc(100svh - 72px);
+      display: grid;
+      align-items: center;
+      padding: 54px 0 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .access-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 99px;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(123, 227, 177, .65);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(123, 227, 177, .62); }
+      70% { box-shadow: 0 0 0 13px rgba(123, 227, 177, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(123, 227, 177, 0); }
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(46px, 7vw, 94px);
+      line-height: .92;
+      letter-spacing: 0;
+      max-width: 900px;
+    }
+
+    .subtitle {
+      margin: 26px 0 0;
+      color: #cde3eb;
+      font-size: clamp(18px, 2vw, 24px);
+      max-width: 700px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 36px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      border: 1px solid rgba(120, 213, 255, .34);
+      border-radius: 4px;
+      padding: 12px 16px;
+      background: rgba(120, 213, 255, .10);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.2);
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, rgba(243, 200, 106, .95), rgba(120, 213, 255, .92));
+      color: #04111b;
+      border: 0;
+    }
+
+    .button svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+    .case-file {
+      position: relative;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(11, 35, 54, .88), rgba(5, 18, 29, .92));
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .case-file::before {
+      content: "CONFIDENTIAL";
+      position: absolute;
+      right: -44px;
+      top: 50px;
+      transform: rotate(36deg);
+      border: 2px solid rgba(243, 200, 106, .38);
+      color: rgba(243, 200, 106, .55);
+      padding: 7px 44px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .file-head {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.035);
+    }
+
+    .file-head strong { letter-spacing: 1.1px; font-size: 13px; }
+    .file-head span { color: var(--muted); font-size: 12px; font-weight: 700; }
+
+    .brief-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--line);
+    }
+
+    .metric {
+      background: rgba(7, 21, 34, .88);
+      padding: 22px;
+      min-height: 122px;
+    }
+
+    .metric .num { font-size: 34px; font-weight: 900; color: var(--gold); line-height: 1; }
+    .metric .label { margin-top: 9px; color: #d7e8ee; font-weight: 750; }
+    .metric .fine { margin-top: 4px; color: var(--muted); font-size: 13px; }
+
+    section { padding: 70px 0; position: relative; }
+    .section-title {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 26px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .kicker {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font-weight: 850;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .section-title p {
+      max-width: 660px;
+      color: var(--muted);
+      margin: 10px 0 0;
+      font-size: 17px;
+    }
+
+    .band {
+      border-block: 1px solid var(--line);
+      background: rgba(255,255,255,.025);
+    }
+
+    .scenario {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .dispatch {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .dispatch-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .dispatch-body { padding: 24px; }
+    .dispatch-body p { margin: 0 0 18px; color: #d8e8ee; font-size: 18px; }
+    .dispatch-body p:last-child { margin-bottom: 0; }
+
+    .signal-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .signal {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(8, 27, 42, .72);
+    }
+
+    .signal-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      border: 1px solid rgba(120,213,255,.24);
+      background: rgba(120,213,255,.08);
+      color: var(--cyan);
+    }
+    .signal-icon svg { width: 24px; height: 24px; }
+    .signal h3 { margin: 0 0 4px; font-size: 17px; }
+    .signal p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .person {
+      position: relative;
+      min-height: 360px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0b1f31;
+      box-shadow: 0 14px 40px rgba(0,0,0,.28);
+    }
+
+    .person img {
+      width: 100%;
+      height: 235px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: saturate(1.04) contrast(1.02);
+    }
+
+    .person-body {
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(8, 23, 36, .92), rgba(5, 15, 25, .98));
+      min-height: 125px;
+    }
+
+    .person h3 { margin: 0 0 4px; font-size: 18px; line-height: 1.1; }
+    .person p { margin: 0; color: var(--muted); font-size: 13px; font-weight: 650; }
+    .tag {
+      display: inline-flex;
+      margin-top: 12px;
+      border: 1px solid rgba(243, 200, 106, .24);
+      border-radius: 4px;
+      padding: 5px 7px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .evidence-note {
+      margin-top: 18px;
+      border: 1px dashed rgba(243, 200, 106, .42);
+      border-radius: 8px;
+      padding: 18px 20px;
+      color: #f5dfaa;
+      background: rgba(243, 200, 106, .07);
+      font-weight: 700;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .mission-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel-2);
+      padding: 22px;
+      min-height: 210px;
+    }
+
+    .mission-card .step {
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+    .mission-card h3 { margin: 18px 0 10px; font-size: 22px; line-height: 1.1; }
+    .mission-card p { margin: 0; color: var(--muted); }
+
+    .assignment {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .timer {
+      border: 1px solid rgba(243, 200, 106, .35);
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(243, 200, 106, .12), rgba(11, 29, 45, .9));
+      padding: 24px;
+      display: grid;
+      align-content: center;
+      min-height: 360px;
+    }
+
+    .timer .big { font-size: clamp(62px, 10vw, 118px); font-weight: 950; line-height: .9; color: var(--gold); }
+    .timer .small { color: #f3e0ad; font-size: 18px; font-weight: 850; margin-top: 10px; }
+    .timer p { color: var(--muted); margin: 24px 0 0; }
+
+    .deliverables {
+      display: grid;
+      gap: 16px;
+    }
+
+    .deliverable {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(10, 31, 48, .84);
+      padding: 24px;
+    }
+    .deliverable h3 { margin: 0 0 10px; font-size: 26px; }
+    .deliverable p { margin: 0; color: var(--muted); font-size: 16px; }
+
+    .briefing-mode {
+      margin-top: 26px;
+      border: 1px solid rgba(120, 213, 255, .28);
+      border-radius: 8px;
+      background: rgba(7, 21, 34, .78);
+      padding: 24px;
+    }
+
+    .briefing-mode h3 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      color: var(--ink);
+    }
+
+    .briefing-mode p {
+      margin: 0;
+      color: #d2e6ee;
+      font-size: 17px;
+    }
+
+    .presentation-rules {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .presentation-rules div {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(10, 31, 48, .82);
+      padding: 18px;
+    }
+
+    .presentation-rules strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .presentation-rules span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cheat-cta {
+      margin-top: 22px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .cheat-cta p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .standard {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .standard div { background: rgba(8, 27, 42, .86); padding: 18px; min-height: 120px; }
+    .standard strong { display: block; color: var(--ink); margin-bottom: 8px; }
+    .standard span { color: var(--muted); font-size: 14px; }
+
+    footer {
+      padding: 36px 0 50px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer-inner img { width: 150px; opacity: .78; }
+    .print-only { display: none; }
+
+    @media (max-width: 980px) {
+      .nav { display: none; }
+      .hero-grid, .scenario, .assignment { grid-template-columns: 1fr; }
+      .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mission-grid, .standard, .presentation-rules { grid-template-columns: 1fr; }
+      .section-title { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+    }
+
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 24px, 1180px); }
+      .topbar-inner { height: 64px; }
+      .brand img { width: 150px; }
+      .classification { display: none; }
+      .hero { padding-top: 36px; }
+      .brief-metrics, .people-grid { grid-template-columns: 1fr; }
+      .person { min-height: auto; }
+      .person img { height: 285px; }
+      section { padding: 48px 0; }
+      .dispatch-body, .mission-card, .deliverable, .timer { padding: 18px; }
+      .case-file::before { right: -58px; top: 56px; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .topbar, .hero-actions, .case-file::before { display: none; }
+      section, .hero { padding: 18px 0; }
+      .shell { width: 100%; }
+      .dispatch, .mission-card, .deliverable, .timer, .person, .signal, .standard { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top" aria-label="NOVARRA Technologies home">
+        <img src="assets/novarra-logo.svg" alt="NOVARRA Technologies">
+      </a>
+      <nav class="nav" aria-label="Portal sections">
+        <a href="#brief">Brief</a>
+        <a href="#team">Leadership Files</a>
+        <a href="#mission">Mission</a>
+        <a href="#assignment">Assignment</a>
+        <a href="working-sheet.html">Cheat Page</a>
+      </nav>
+      <div class="classification">External Advisory Access</div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="access-line"><span class="pulse"></span> Confidential access granted</div>
+          <h1>NOVARRA ONE Advisory Assignment</h1>
+          <p class="subtitle">You have been retained as an external advisory team to assess a critical transformation initiative and brief NOVARRA's executive leadership.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#brief" aria-label="Open the advisory brief">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Open Brief
+            </a>
+            <a class="button" href="#assignment" aria-label="Go to final assignment">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3h8l4 4v17H4V3h4Zm8 0v5h5M8 13h8M8 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              View Assignment
+            </a>
+            <a class="button" href="working-sheet.html" aria-label="Open the advisory cheat page">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 11h6M9 15h6M8 3h8l4 4v14H4V3h4Zm8 0v5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Open Cheat Page
+            </a>
+          </div>
+        </div>
+
+        <aside class="case-file" aria-label="Case file summary">
+          <div class="file-head">
+            <strong>CASE FILE / N1-407</strong>
+            <span>BOARD REVIEW</span>
+          </div>
+          <div class="brief-metrics">
+            <div class="metric">
+              <div class="num">5</div>
+              <div class="label">Leadership Interviews</div>
+              <div class="fine">Evidence presented live by facilitator</div>
+            </div>
+            <div class="metric">
+              <div class="num">40</div>
+              <div class="label">Minutes Preparation</div>
+              <div class="fine">Team analysis and briefing design</div>
+            </div>
+            <div class="metric">
+              <div class="num">10</div>
+              <div class="label">Minutes Presentation</div>
+              <div class="fine">Executive advisory briefing</div>
+            </div>
+            <div class="metric">
+              <div class="num">2</div>
+              <div class="label">Core Deliverables</div>
+              <div class="fine">Problems identified + action proposal</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="brief" class="band">
+      <div class="shell">
+        <div class="section-title">
+          <div>
+            <p class="kicker">Executive Situation</p>
+            <h2>The future platform is under pressure.</h2>
+            <p>NOVARRA Technologies has launched NOVARRA ONE, a strategic platform intended to unify services, simplify operations and strengthen the company's digital position in the region.</p>
+          </div>
+        </div>
+
+        <div class="scenario">
+          <article class="dispatch">
+            <div class="dispatch-header">
+              <span>From: Office of the CEO</span>
+              <span>Priority: Critical</span>
+            </div>
+            <div class="dispatch-body">
+              <p>The initiative has strong executive visibility, experienced leadership and significant strategic importance.</p>
+              <p>Despite that, delivery is below expectations. Progress is slower than planned, alignment is difficult to sustain, and the leadership team is not operating with the momentum required.</p>
+              <p>Your team has been invited to provide an independent leadership assessment and a practical path forward.</p>
+            </div>
+          </article>
+
+          <div class="signal-grid" aria-label="Context signals">
+            <div class="signal">
+              <div class="signal-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18m7-14H5m13 5H6m12 5H7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <div>
+                <h3>High Stakes</h3>
+                <p>The platform is not simply a technology project; it is a transformation in how the company operates.</p>
+              </div>
+            </div>
+            <div class="signal">
+              <div class="signal-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <div>
+                <h3>Mixed Evidence</h3>
+                <p>You will hear from senior leaders with different responsibilities, pressures and perspectives.</p>
+              </div>
+            </div>
+            <div class="signal">
+              <div class="signal-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+              <div>
+                <h3>Independent Judgment</h3>
+                <p>Your task is to look beyond symptoms and identify what must change for NOVARRA ONE to succeed.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="shell">
+        <div class="section-title">
+          <div>
+            <p class="kicker">Leadership Interview Files</p>
+            <h2>Five perspectives. One system to understand.</h2>
+            <p>The following leaders will provide evidence through facilitator-presented interviews. Your team will not receive the videos directly.</p>
+          </div>
+        </div>
+
+        <div class="people-grid">
+          <article class="person">
+            <img src="assets/faisal.png" alt="Faisal Al-Khatib">
+            <div class="person-body">
+              <h3>Faisal Al-Khatib</h3>
+              <p>Chief Executive Officer</p>
+              <span class="tag">Interview 01</span>
+            </div>
+          </article>
+          <article class="person">
+            <img src="assets/elena.png" alt="Elena Cortes">
+            <div class="person-body">
+              <h3>Elena Cortes</h3>
+              <p>Strategy Director</p>
+              <span class="tag">Interview 02</span>
+            </div>
+          </article>
+          <article class="person">
+            <img src="assets/maya.png" alt="Maya Haddad">
+            <div class="person-body">
+              <h3>Maya Haddad</h3>
+              <p>Transformation Lead</p>
+              <span class="tag">Interview 03</span>
+            </div>
+          </article>
+          <article class="person">
+            <img src="assets/michael.png" alt="Michael Reynolds">
+            <div class="person-body">
+              <h3>Michael Reynolds</h3>
+              <p>Operations Director</p>
+              <span class="tag">Interview 04</span>
+            </div>
+          </article>
+          <article class="person">
+            <img src="assets/omar.png" alt="Omar Al-Harbi">
+            <div class="person-body">
+              <h3>Omar Al-Harbi</h3>
+              <p>Digital Innovation Lead</p>
+              <span class="tag">Interview 05</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="evidence-note">Evidence protocol: watch carefully, capture what is said, and pay attention to what remains unresolved. The interviews will be projected by the facilitator only.</div>
+      </div>
+    </section>
+
+    <section id="mission" class="band">
+      <div class="shell">
+        <div class="section-title">
+          <div>
+            <p class="kicker">Your Mission</p>
+            <h2>Prepare a board-level advisory briefing.</h2>
+            <p>Your team is not being asked to summarize the videos. You are being asked to advise leadership.</p>
+          </div>
+        </div>
+
+        <div class="mission-grid">
+          <article class="mission-card">
+            <div class="step">Step 01</div>
+            <h3>Diagnose the situation</h3>
+            <p>Identify the main leadership and execution problems affecting NOVARRA ONE.</p>
+          </article>
+          <article class="mission-card">
+            <div class="step">Step 02</div>
+            <h3>Prioritize what matters</h3>
+            <p>Separate symptoms from causes. Decide what the board must understand first.</p>
+          </article>
+          <article class="mission-card">
+            <div class="step">Step 03</div>
+            <h3>Design the way forward</h3>
+            <p>Propose practical action and change so the team can work with clarity, trust and momentum.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="assignment">
+      <div class="shell">
+        <div class="section-title">
+          <div>
+            <p class="kicker">Advisory Assignment</p>
+            <h2>Two deliverables. Ten minutes. Executive clarity.</h2>
+            <p>Your final presentation should be concise, evidence-based and useful to the people who must act.</p>
+          </div>
+        </div>
+
+        <div class="assignment">
+          <aside class="timer">
+            <div class="big">40</div>
+            <div class="small">minutes preparation</div>
+            <p>Then your team will deliver a 10-minute executive briefing to NOVARRA leadership.</p>
+          </aside>
+
+          <div class="deliverables">
+            <article class="deliverable">
+              <h3>1. Problems Identified</h3>
+              <p>What are the most important problems inside NOVARRA's leadership and execution system? Use evidence from the five interviews. Name the few problems that matter most.</p>
+            </article>
+            <article class="deliverable">
+              <h3>2. Action & Change Proposal</h3>
+              <p>What should NOVARRA change now to improve the future of NOVARRA ONE? Propose concrete actions that help the team work with stronger alignment, ownership and performance.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="briefing-mode">
+          <h3>Presentation mode</h3>
+          <p>You are not presenting to the facilitator. Speak as an external consulting team addressing NOVARRA's leadership team directly. Your tone should be clear, respectful and useful: "The problems we have identified are..." and "The changes we recommend are..."</p>
+          <div class="presentation-rules">
+            <div><strong>Present as a group</strong><span>Every team member should have a role: diagnosis, evidence, recommendation, or closing message.</span></div>
+            <div><strong>Use a visual deck</strong><span>Prepare a simple presentation to share on screen. Slides should clarify your thinking, not hide it.</span></div>
+            <div><strong>Advise the future</strong><span>Explain what NOVARRA should do next so the team can work with trust, ownership and momentum.</span></div>
+          </div>
+          <div class="cheat-cta">
+            <a class="button primary" href="working-sheet.html" aria-label="Open the advisory cheat page">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 11h6M9 15h6M8 3h8l4 4v14H4V3h4Zm8 0v5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Open Advisory Cheat Page
+            </a>
+            <p>Use it as a web guide while preparing your 10-minute briefing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="shell">
+        <div class="section-title">
+          <div>
+            <p class="kicker">Executive Standard</p>
+            <h2>What a strong briefing sounds like.</h2>
+          </div>
+        </div>
+        <div class="standard">
+          <div><strong>Clear</strong><span>No long list of observations. A few priorities, sharply explained.</span></div>
+          <div><strong>Evidence-Based</strong><span>Use what you saw and heard. Avoid unsupported opinions.</span></div>
+          <div><strong>Actionable</strong><span>Recommendations must be specific enough to change behavior and structure.</span></div>
+          <div><strong>Board-Ready</strong><span>Speak as advisors: direct, respectful, practical and calm under pressure.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <img src="assets/novarra-logo.svg" alt="NOVARRA Technologies">
+      <div>NOVARRA ONE / External Advisory Portal / Confidential Training Simulation</div>
+    </div>
+  </footer>
+</body>
+</html>

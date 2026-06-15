@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" role="img" aria-labelledby="title desc">
+  <title id="title">NOVARRA Technologies</title>
+  <desc id="desc">Fictional logo for the NOVARRA ONE advisory portal</desc>
+  <defs>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7d37a"/>
+      <stop offset="0.55" stop-color="#76d7ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="180" fill="none"/>
+  <g transform="translate(34 24)">
+    <path d="M70 4 136 124H99L70 71 41 124H4L70 4Z" fill="url(#mark)"/>
+    <path d="M70 39 101 96H82L70 73 58 96H39L70 39Z" fill="#071727"/>
+    <path d="M147 6v122" stroke="#f7d37a" stroke-width="2" opacity=".9"/>
+  </g>
+  <g fill="#f6fbff" font-family="Inter, Arial, Helvetica, sans-serif">
+    <text x="202" y="85" font-size="52" font-weight="700" letter-spacing="5">NOVARRA</text>
+    <text x="207" y="126" font-size="18" font-weight="600" letter-spacing="4" fill="#9fc5d8">TECHNOLOGIES</text>
+  </g>
+</svg>

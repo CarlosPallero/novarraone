@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOVARRA ONE - Advisory Cheat Page</title>
+  <style>
+    :root {
+      --ink: #eef7fb;
+      --muted: #9bb5c3;
+      --line: rgba(190, 229, 245, .18);
+      --gold: #f3c86a;
+      --cyan: #78d5ff;
+      --green: #7be3b1;
+      --navy: #071522;
+      --panel: rgba(11, 29, 45, .86);
+      --paper: #f6fbfd;
+      --dark: #05101b;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .42);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(120, 213, 255, .15), transparent 25rem),
+        radial-gradient(circle at 88% 10%, rgba(243, 200, 106, .12), transparent 22rem),
+        linear-gradient(180deg, #05101b 0%, #071522 48%, #0b1822 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      letter-spacing: 0;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.032) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.7), transparent 72%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1120px, calc(100% - 34px)); margin: 0 auto; position: relative; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(5, 15, 25, .78);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar-inner {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand img { width: 180px; height: auto; display: block; }
+    .badge {
+      border: 1px solid rgba(243, 200, 106, .38);
+      color: var(--gold);
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      background: rgba(243, 200, 106, .08);
+      white-space: nowrap;
+    }
+
+    .hero { padding: 58px 0 34px; }
+    .access-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-weight: 850;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 99px;
+      background: var(--green);
+      box-shadow: 0 0 0 8px rgba(123, 227, 177, .12);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 900px;
+      font-size: clamp(42px, 7vw, 84px);
+      line-height: .94;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 24px 0 0;
+      max-width: 770px;
+      color: #cde3eb;
+      font-size: clamp(18px, 2vw, 23px);
+    }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      border: 1px solid rgba(120, 213, 255, .34);
+      border-radius: 4px;
+      padding: 12px 16px;
+      background: rgba(120, 213, 255, .10);
+      color: var(--ink);
+      font-weight: 850;
+      font-size: 14px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.2);
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, rgba(243, 200, 106, .95), rgba(120, 213, 255, .92));
+      color: #04111b;
+      border: 0;
+    }
+    .button svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      margin-top: 34px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .metric {
+      min-height: 118px;
+      padding: 20px;
+      background: rgba(7, 21, 34, .88);
+    }
+    .metric strong { display: block; color: var(--gold); font-size: 34px; line-height: 1; }
+    .metric span { display: block; margin-top: 9px; color: #d7e8ee; font-weight: 800; }
+    .metric small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+
+    section { padding: 54px 0; position: relative; }
+    .section-title { margin-bottom: 22px; }
+    .kicker {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font-weight: 850;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    h2 { margin: 0; font-size: clamp(30px, 4vw, 46px); line-height: 1; letter-spacing: 0; }
+    .section-title p:last-child { max-width: 720px; color: var(--muted); margin: 12px 0 0; font-size: 17px; }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 18px 54px rgba(0,0,0,.32);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .step-card, .slide-card, .rule-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(10, 31, 48, .84);
+      padding: 22px;
+    }
+
+    .step-card strong, .slide-card strong, .rule-card strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-size: 13px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .step-card h3, .slide-card h3, .rule-card h3 { margin: 0 0 10px; font-size: 22px; line-height: 1.1; }
+    .step-card p, .slide-card p, .rule-card p { margin: 0; color: var(--muted); }
+
+    .board-script {
+      padding: 26px;
+    }
+    .board-script p {
+      margin: 0;
+      color: #d8e8ee;
+      font-size: clamp(20px, 3vw, 31px);
+      line-height: 1.25;
+      font-weight: 760;
+    }
+    .board-script em { color: var(--gold); font-style: normal; }
+
+    .slide-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .slide-card { min-height: 188px; padding: 18px; }
+    .slide-card h3 { font-size: 18px; }
+    .slide-card p { font-size: 14px; }
+
+    .canvas-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .canvas {
+      padding: 24px;
+    }
+
+    .canvas h3 { margin: 0 0 16px; font-size: 24px; }
+    .prompt-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .prompt-list li {
+      border-left: 4px solid var(--cyan);
+      padding: 12px 14px;
+      background: rgba(120, 213, 255, .07);
+      color: #dbeef4;
+      font-weight: 700;
+    }
+
+    .rules {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    footer {
+      padding: 34px 0 48px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer-inner img { width: 150px; opacity: .78; }
+
+    @media (max-width: 1000px) {
+      .metrics, .steps, .slide-grid, .rules, .canvas-grid { grid-template-columns: 1fr; }
+      .slide-grid { gap: 14px; }
+    }
+
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 24px, 1120px); }
+      .brand img { width: 150px; }
+      .badge { display: none; }
+      .hero { padding-top: 38px; }
+      section { padding: 42px 0; }
+      .panel-head, .footer-inner { display: grid; }
+      .step-card, .slide-card, .rule-card, .canvas, .board-script { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="index.html" aria-label="Back to NOVARRA portal">
+        <img src="assets/novarra-logo.svg" alt="NOVARRA Technologies">
+      </a>
+      <div class="badge">Advisory Cheat Page</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell">
+        <div class="access-line"><span class="dot"></span> Team preparation guide</div>
+        <h1>Build the 10-minute NOVARRA briefing.</h1>
+        <p class="subtitle">Use this page as your working guide after the five leadership interviews. Your job is to advise NOVARRA's leadership team, not to retell the videos.</p>
+        <div class="actions">
+          <a class="button primary" href="#steps" aria-label="Go to preparation steps">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Start Preparation
+          </a>
+          <a class="button" href="index.html" aria-label="Return to main portal">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Back to Portal
+          </a>
+        </div>
+
+        <div class="metrics" aria-label="Assignment metrics">
+          <div class="metric"><strong>5</strong><span>Interviews</span><small>Look for patterns across voices.</small></div>
+          <div class="metric"><strong>40</strong><span>Minutes</span><small>Diagnose, decide and design.</small></div>
+          <div class="metric"><strong>10</strong><span>Minutes</span><small>Present to NOVARRA leadership.</small></div>
+          <div class="metric"><strong>1</strong><span>Visual Deck</span><small>Share your proposal on screen.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="steps">
+      <div class="shell">
+        <div class="section-title">
+          <p class="kicker">Preparation Flow</p>
+          <h2>Use the 40 minutes well.</h2>
+          <p>Do not try to include everything. Move from evidence to judgment to action.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step-card">
+            <strong>Minutes 0-10</strong>
+            <h3>Capture the evidence</h3>
+            <p>List the strongest signals from the five interviews. Separate what people say from what the system reveals.</p>
+          </article>
+          <article class="step-card">
+            <strong>Minutes 10-25</strong>
+            <h3>Choose the diagnosis</h3>
+            <p>Agree on the two or three problems that explain most of the situation. Name them clearly.</p>
+          </article>
+          <article class="step-card">
+            <strong>Minutes 25-40</strong>
+            <h3>Build the proposal</h3>
+            <p>Design practical changes NOVARRA can make to improve alignment, trust, ownership and execution.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="section-title">
+          <p class="kicker">How To Speak</p>
+          <h2>Address NOVARRA directly.</h2>
+          <p>The room should feel like an executive advisory meeting.</p>
+        </div>
+
+        <article class="panel">
+          <div class="panel-head">
+            <span>Recommended opening</span>
+            <span>Use your own words</span>
+          </div>
+          <div class="board-script">
+            <p>"NOVARRA leadership team, after reviewing the five interviews, <em>we have identified the problems that are limiting NOVARRA ONE</em>. We will now share the evidence, the risks, and the actions we recommend to help the team move forward."</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="section-title">
+          <p class="kicker">Visual Presentation</p>
+          <h2>A simple slide structure.</h2>
+          <p>Your team must prepare a visual presentation to share on screen. Keep it clean, direct and useful.</p>
+        </div>
+
+        <div class="slide-grid">
+          <article class="slide-card">
+            <strong>Slide 1</strong>
+            <h3>Executive diagnosis</h3>
+            <p>Your one-sentence view of what is really happening in NOVARRA ONE.</p>
+          </article>
+          <article class="slide-card">
+            <strong>Slide 2</strong>
+            <h3>Problems identified</h3>
+            <p>The two or three problems that matter most. Avoid long lists.</p>
+          </article>
+          <article class="slide-card">
+            <strong>Slide 3</strong>
+            <h3>Evidence</h3>
+            <p>Signals from the interviews that support your diagnosis.</p>
+          </article>
+          <article class="slide-card">
+            <strong>Slide 4</strong>
+            <h3>Action plan</h3>
+            <p>Concrete changes in leadership, decision-making, ownership and communication.</p>
+          </article>
+          <article class="slide-card">
+            <strong>Slide 5</strong>
+            <h3>Future state</h3>
+            <p>How NOVARRA should work if the change succeeds.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="section-title">
+          <p class="kicker">Thinking Canvas</p>
+          <h2>Questions to answer as a team.</h2>
+          <p>Use these prompts to prepare. They are not a form to submit; they are a guide for sharper thinking.</p>
+        </div>
+
+        <div class="canvas-grid">
+          <article class="panel canvas">
+            <h3>Problems identified</h3>
+            <ul class="prompt-list">
+              <li>What is the strongest pattern across the five interviews?</li>
+              <li>Which problems are symptoms, and which are root causes?</li>
+              <li>Where is NOVARRA losing speed, trust or ownership?</li>
+              <li>What would the leadership team need to hear, even if it is uncomfortable?</li>
+            </ul>
+          </article>
+          <article class="panel canvas">
+            <h3>Action and change proposal</h3>
+            <ul class="prompt-list">
+              <li>What should change in how decisions are made?</li>
+              <li>What should change in how people speak, challenge and align?</li>
+              <li>What should Faisal and the leadership team do differently next week?</li>
+              <li>How will NOVARRA know the change is working?</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="section-title">
+          <p class="kicker">Final Check</p>
+          <h2>Before you present.</h2>
+        </div>
+
+        <div class="rules">
+          <article class="rule-card">
+            <strong>Group</strong>
+            <h3>Everyone has a role</h3>
+            <p>Agree who opens, who explains evidence, who presents actions and who closes.</p>
+          </article>
+          <article class="rule-card">
+            <strong>Clarity</strong>
+            <h3>Few priorities</h3>
+            <p>Say less, better. NOVARRA needs decisions, not a catalogue of observations.</p>
+          </article>
+          <article class="rule-card">
+            <strong>Evidence</strong>
+            <h3>Ground your view</h3>
+            <p>Use the interviews to support your diagnosis. Do not invent facts.</p>
+          </article>
+          <article class="rule-card">
+            <strong>Future</strong>
+            <h3>Make it actionable</h3>
+            <p>End with what NOVARRA should do to work in a more aligned, healthy and high-performing way.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <img src="assets/novarra-logo.svg" alt="NOVARRA Technologies">
+      <div>NOVARRA ONE / Advisory Cheat Page / Confidential Training Simulation</div>
+    </div>
+  </footer>
+</body>
+</html>
